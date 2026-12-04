@@ -1,0 +1,47 @@
+====================================================
+RELATÓRIO OFICIAL: DESAFIO TEMA 06 (20 QUESTÕES)
+Data: 04/12/2026, 14:01:34
+Acertos: 17 | Erros: 3 | Em branco: 0
+Aproveitamento: 85% • Pontuação: 2480 pts
+----------------------------------------------------
+Q01: [ACERTO] — 1. Múltipla Escolha
+      Resposta dada: Garantir que todas as pessoas, com ou sem deficiência, possam perceber, compreender e navegar pelo conteúdo de forma eficaz e sem barreiras.
+Q02: [ACERTO] — 2. V/F
+      Resposta dada: Verdadeiro
+Q03: [ACERTO] — 3. Múltiplas Respostas
+      Resposta dada: Legendas permitem que pessoas com deficiências auditivas compreendam o conteúdo de vídeos. | Audiodescrições fornecem informações visuais para pessoas
+Q04: [ACERTO] — 4. Múltipla Escolha
+      Resposta dada: Uma interface bem projetada beneficia todos os usuários; acessibilidade e usabilidade juntas geram fluxos intuitivos, boa legibilidade e navegação sim
+Q05: [ACERTO] — 5. Resposta Digitada
+      Resposta dada: WCAG
+Q06: [ACERTO] — 6. Resposta Numérica
+      Resposta dada: 4
+Q07: [ACERTO] — 7. Associação
+      Resposta dada: Todos os 4 pares corretos
+Q08: [ERRO] — 8. Ordenação
+      Resposta dada: 1. Rodar ferramentas automatizadas de verificação → 2. Revisar o código e a estrutura semântica (HTML) → 3. Verificar elementos de interface (bots, fo
+Q09: [ACERTO] — 9. Classificação
+      Resposta dada: "Alt descritivo em imagens informativas" → ✔ Apoio ✓ | "Contraste de 4.5:1 entre texto e fundo" → ✔ Apoio ✓ | "Texto em imagem sem alternativa textual
+Q10: [ACERTO] — 10. Caça ao Erro
+      Resposta dada: Linha 3: "O botão de envio tem só um ícone de disquete sem texto acess..."
+Q11: [ACERTO] — 11. Hotspot
+      Resposta dada: Compreensível
+Q12: [ERRO] — 12. Completar Lacuna
+      Resposta dada: Compreensível
+Q13: [ACERTO] — 13. Múltipla Escolha
+      Resposta dada: Criação de interfaces que se ajustam a diferentes dispositivos e tamanhos de tela, com layout flexível, imagens responsivas e menus colapsáveis.
+Q14: [ACERTO] — 14. Múltiplas Respostas
+      Resposta dada: Maior alcance de público com diferentes necessidades e dispositivos | Cumprimento das obrigações legais e redução de risco de ações judiciais | Melhor
+Q15: [ACERTO] — 15. V/F
+      Resposta dada: Verdadeiro
+Q16: [ACERTO] — 16. Múltipla Escolha
+      Resposta dada: ADA — Americans with Disabilities Act.
+Q17: [ACERTO] — 17. Associação
+      Resposta dada: Todos os 4 pares corretos
+Q18: [ACERTO] — 18. Classificação
+      Resposta dada: "Contraste adequado entre texto e fundo" → Design Inclusivo ✓ | "Fontes legíveis com tamanhos ajustáveis" → Design Inclusivo ✓ | "Layout flexível que 
+Q19: [ERRO] — 19. Caça ao Erro
+      Resposta dada: Linha 2: "Links internos com texto contextual (ex: 'confira o guia de ..."
+Q20: [ACERTO] — 20. Múltipla Escolha
+      Resposta dada: Testes são verificação pontual (usuários + ferramentas) para conformidade; auditoria é avaliação completa que revisa código, estrutura, interface e mí
+====================================================
