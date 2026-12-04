@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<!-- ✅ SOLUÇÃO WCAG 3.1.1: Idioma principal declarado para pronúncia correta em leitores de tela -->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- ✅ SOLUÇÃO SEO/WCAG 2.4.2: Título único, claro e descritivo (<= 60 caracteres) -->
+  <title>Mobilidade Urbana: Vídeo, Pesquisa e Guia PDF</title>
+  <meta name="description" content="Assista ao vídeo sobre mobilidade urbana, participe da pesquisa e baixe o guia em PDF.">
+  <link rel="canonical" href="https://seu-usuario.github.io/projeto-mobilidade/">
+  <style>
+    /* ✅ SOLUÇÃO WCAG 1.4.3: Variáveis com contraste >= 4.5:1 no claro e no Modo Escuro */
+    :root {
+      --azul: #005fcc; --azul-esc: #004494; --azul-claro: #f0f7ff;
+      --bg: #f8fafc; --card: #ffffff; --txt: #1e293b; --suave: #475569; --borda: #cbd5e1;
+      --ok: #047857; --erro: #b91c1c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    /* ✅ SOLUÇÃO WCAG 2.3.3: Respeita preferência de movimento reduzido */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg); color: var(--txt); line-height: 1.6; padding: 16px;
+    }
+    /* ✅ SOLUÇÃO WCAG 2.4.7: Contorno de foco nítido em toda navegação por teclado */
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+      outline: 3px solid #f59e0b; outline-offset: 2px;
+    }
+    /* ✅ SOLUÇÃO WCAG 1.3.1: Classe para leitores de tela */
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+    /* ✅ SOLUÇÃO WCAG 2.4.1: Skip Link para pular menus repetitivos */
+    .skip-link {
+      position: absolute; top: -60px; left: 12px; background: var(--azul); color: #fff;
+      padding: 10px 16px; border-radius: 8px; font-weight: 700; text-decoration: none; z-index: 9999;
+    }
+    .skip-link:focus { top: 12px; }
+
+    /* Barra de Acessibilidade (WCAG 1.4.4 / 1.4.3 / Libras) */
+    .a11y-bar {
+      max-width: 780px; margin: 0 auto 12px; display: flex; gap: 6px; flex-wrap: wrap;
+      justify-content: flex-end; align-items: center;
+    }
+    .a11y-bar button {
+      background: var(--card); color: var(--azul-esc); border: 1px solid var(--azul);
+      padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.8rem; cursor: pointer;
+    }
+    .a11y-bar button:hover, .a11y-bar button[aria-pressed="true"] { background: var(--azul); color: #fff; }
+
+    /* ✅ SOLUÇÃO WCAG 1.4.10: Container fluido (sem largura fixa em px) */
+    .container {
+      max-width: 780px; margin: 0 auto; background: var(--card); padding: 24px;
+      border-radius: 10px; border: 1px solid var(--borda);
+    }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    nav ul { display: flex; list-style: none; gap: 12px; }
+    nav a { color: var(--azul-esc); font-weight: 700; text-decoration: none; padding: 4px 8px; border-radius: 4px; }
+    nav a:hover { background: var(--azul-claro); text-decoration: underline; }
+    h1 { font-size: 1.65rem; color: var(--azul-esc); margin-bottom: 8px; }
+    h2 { font-size: 1.2rem; color: var(--azul-esc); margin: 16px 0 8px; }
+    .sub { color: var(--suave); margin-bottom: 14px; }
+    .img-info { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--borda); margin: 10px 0; }
+    .img-div { width: 100%; max-width: 340px; display: block; margin: 12px auto; }
+
+    /* ✅ SOLUÇÃO: Vídeo 16:9 responsivo + bloco de transcrição acessível */
+    .video-wrap {
+      position: relative; width: 100%; height: 0; padding-top: 56.25%;
+      border-radius: 8px; overflow: hidden; background: #0f172a; margin: 12px 0;
+    }
+    .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .media-tools { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .btn-sec {
+      background: var(--azul-claro); color: var(--azul-esc); border: 1px solid var(--azul);
+      padding: 6px 12px; border-radius: 6px; font-weight: 700; font-size: 0.82rem; cursor: pointer;
+    }
+    .box-apoio {
+      background: var(--azul-claro); border-left: 4px solid var(--azul);
+      padding: 12px; border-radius: 6px; font-size: 0.88rem; margin-bottom: 14px; display: none;
+    }
+    .box-apoio.show { display: block; }
+
+    /* Formulário acessível + localStorage */
+    .form-box { background: var(--azul-claro); padding: 18px; border-radius: 8px; border-left: 4px solid var(--azul); margin: 18px 0; }
+    .campo { margin-bottom: 12px; }
+    .campo label { display: block; font-weight: 700; font-size: 0.88rem; margin-bottom: 4px; }
+    .campo input, .campo select {
+      width: 100%; padding: 10px; border: 1px solid #94a3b8; border-radius: 6px; font: inherit; background: #fff; color: #1e293b;
+    }
+    .campo input[aria-invalid="true"], .campo select[aria-invalid="true"] { border: 2px solid var(--erro); background: #fef2f2; }
+    .erro-txt { color: var(--erro); font-size: 0.8rem; font-weight: 700; margin-top: 4px; display: none; }
+    .erro-txt.show { display: block; }
+    fieldset { border: 1px solid #94a3b8; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px; }
+    legend { font-weight: 700; font-size: 0.86rem; padding: 0 6px; }
+    .btn-pri {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 12px 18px; background: var(--azul); color: #fff;
+      border: none; border-radius: 6px; font-weight: 700; font-size: 1rem; cursor: pointer; text-decoration: none;
+    }
+    .btn-pri:hover { background: var(--azul-esc); }
+    .ok-box { display: none; margin-top: 10px; padding: 10px; border-radius: 6px; background: #dcfce7; color: #166534; font-weight: 700; font-size: 0.88rem; }
+    .ok-box.show { display: block; }
+    .leads-box { margin-top: 12px; font-size: 0.82rem; color: var(--suave); }
+    footer { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--borda); text-align: center; font-size: 0.85rem; color: var(--suave); }
+    footer a { color: var(--azul-esc); font-weight: 700; }
+
+    /* Banner LGPD com escolha real (Rejeitar e Aceitar) */
+    .cookie-dlg {
+      position: fixed; bottom: 14px; left: 14px; right: 14px; max-width: 520px; margin: 0 auto;
+      background: var(--card); color: var(--txt); border: 2px solid var(--azul);
+      border-radius: 10px; padding: 16px; box-shadow: 0 8px 24px rgba(0,0,0,.22); z-index: 999;
+    }
+    .cookie-dlg.hidden { display: none; }
+    .cookie-btns { display: flex; gap: 8px; margin-top: 10px; }
+    .cookie-btns button { flex: 1; padding: 9px; border-radius: 6px; border: none; font-weight: 700; cursor: pointer; }
+    .btn-rej { background: #e2e8f0; color: #0f172a; }
+
+    /* Modo Escuro de Alto Contraste */
+    body.dark { --bg: #121212; --card: #1e1e1e; --txt: #e8eaed; --suave: #b8c0cc; --borda: #3c4043; --azul: #4dabf5; --azul-esc: #74c0fc; --azul-claro: #242b38; }
+    body.dark .btn-pri, body.dark .a11y-bar button[aria-pressed="true"] { color: #121212; }
+    body.dark .campo input, body.dark .campo select { background: #121212; color: #e8eaed; border-color: #475569; }
+  </style>
+</head>
+<body>
+  <!-- ✅ SOLUÇÃO WCAG 2.4.1: Skip link funcional -->
+  <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+  <div id="anuncio" class="sr-only" aria-live="polite"></div>
+
+  <!-- ✅ SOLUÇÃO: Barra de acessibilidade (Tamanho de Fonte, Modo Escuro e Libras) -->
+  <aside class="a11y-bar" aria-label="Ferramentas de acessibilidade">
+    <button type="button" onclick="mudarFonte(-2)" aria-label="Diminuir fonte">A-</button>
+    <button type="button" onclick="resetFonte()" aria-label="Fonte padrão">Padrão</button>
+    <button type="button" onclick="mudarFonte(2)" aria-label="Aumentar fonte">A+</button>
+    <button type="button" id="btnDark" aria-pressed="false" onclick="toggleDark(this)">🌙 Modo Escuro</button>
+    <button type="button" onclick="alert('No site publicado, este botão aciona o widget oficial VLibras (gov.br/vlibras).')">🤟 Libras</button>
+  </aside>
+
+  <div class="container">
+    <!-- ✅ SOLUÇÃO WCAG 1.3.1: Landmarks semânticos (<header>, <nav>, <main>, <footer>) -->
+    <header>
+      <strong>🚌 Mobilidade Urbana</strong>
+      <nav aria-label="Navegação principal">
+        <ul>
+          <li><a href="#sec-video">Vídeo</a></li>
+          <li><a href="#sec-form">Participar</a></li>
+          <li><a href="#sec-guia">Guia PDF</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="conteudo-principal" tabindex="-1">
+      <!-- ✅ SOLUÇÃO WCAG 1.3.1: Único <h1> da página e linguagem clara (WCAG 3.1) -->
+      <h1>Mobilidade Urbana: O Futuro das Cidades</h1>
+      <p class="sub">Assista ao vídeo, participe da pesquisa rápida e baixe nosso guia gratuito em PDF.</p>
+
+      <!-- ✅ SOLUÇÃO WCAG 1.1.1: Imagem decorativa usa alt="" (vazio) para não gerar ruído -->
+      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20400%2018'%3E%3Cline%20x1%3D'10'%20y1%3D'9'%20x2%3D'175'%20y2%3D'9'%20stroke%3D'%230284c7'%20stroke-width%3D'3'%20stroke-linecap%3D'round'%2F%3E%3Ccircle%20cx%3D'200'%20cy%3D'9'%20r%3D'5'%20fill%3D'%230f766e'%2F%3E%3Cline%20x1%3D'225'%20y1%3D'9'%20x2%3D'390'%20y2%3D'9'%20stroke%3D'%230284c7'%20stroke-width%3D'3'%20stroke-linecap%3D'round'%2F%3E%3C%2Fsvg%3E" alt="" class="img-div">
+
+      <section id="sec-video" aria-labelledby="t-vid">
+        <h2 id="t-vid">1. Dados e Vídeo Educativo</h2>
+        <!-- ✅ SOLUÇÃO WCAG 1.1.1: Imagem informativa com alt descrevendo os dados completos -->
+        <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20600%20220'%3E%3Crect%20width%3D'600'%20height%3D'220'%20rx%3D'14'%20fill%3D'%23e0f2fe'%2F%3E%3Ctext%20x%3D'300'%20y%3D'34'%20text-anchor%3D'middle'%20font-family%3D'Segoe%20UI%2Csans-serif'%20font-size%3D'18'%20font-weight%3D'bold'%20fill%3D'%230c4a6e'%3EDeslocamentos%20Urbanos%20Sustentaveis%20(Exemplo)%3C%2Ftext%3E%3Crect%20x%3D'60'%20y%3D'65'%20width%3D'140'%20height%3D'110'%20rx%3D'10'%20fill%3D'%230284c7'%2F%3E%3Ctext%20x%3D'130'%20y%3D'110'%20text-anchor%3D'middle'%20font-size%3D'32'%3E%F0%9F%9A%B2%3C%2Ftext%3E%3Ctext%20x%3D'130'%20y%3D'140'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'14'%20font-weight%3D'bold'%20fill%3D'%23fff'%3ECiclovias%3A%2042%25%3C%2Ftext%3E%3Ctext%20x%3D'130'%20y%3D'160'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'11'%20fill%3D'%23e0f2fe'%3EZero%20emissao%3C%2Ftext%3E%3Crect%20x%3D'230'%20y%3D'65'%20width%3D'140'%20height%3D'110'%20rx%3D'10'%20fill%3D'%230f766e'%2F%3E%3Ctext%20x%3D'300'%20y%3D'110'%20text-anchor%3D'middle'%20font-size%3D'32'%3E%F0%9F%9A%8C%3C%2Ftext%3E%3Ctext%20x%3D'300'%20y%3D'140'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'14'%20font-weight%3D'bold'%20fill%3D'%23fff'%3EColetivo%3A%2038%25%3C%2Ftext%3E%3Ctext%20x%3D'300'%20y%3D'160'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'11'%20fill%3D'%23ccfbf1'%3EMenos%20congestionamento%3C%2Ftext%3E%3Crect%20x%3D'400'%20y%3D'65'%20width%3D'140'%20height%3D'110'%20rx%3D'10'%20fill%3D'%23047857'%2F%3E%3Ctext%20x%3D'470'%20y%3D'110'%20text-anchor%3D'middle'%20font-size%3D'32'%3E%F0%9F%9A%B6%3C%2Ftext%3E%3Ctext%20x%3D'470'%20y%3D'140'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'14'%20font-weight%3D'bold'%20fill%3D'%23fff'%3EA%20pe%3A%2020%25%3C%2Ftext%3E%3Ctext%20x%3D'470'%20y%3D'160'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'11'%20fill%3D'%23d1fae5'%3ECalcadas%20acessiveis%3C%2Ftext%3E%3C%2Fsvg%3E" class="img-info" alt="Infográfico de deslocamentos urbanos sustentáveis: 42% ciclovias com zero emissão, 38% transporte coletivo reduzindo congestionamento e 20% deslocamento a pé em calçadas acessíveis.">
+
+        <!-- ✅ SOLUÇÃO WCAG 4.1.2 / 1.4.10: Iframe responsivo com title descritivo -->
+        <div class="video-wrap">
+          <iframe loading="lazy" src="https://www.canva.com/design/DAHcfJaXY20/KzsaXng-RcX0e89_bQb76Q/watch?embed" title="Vídeo educativo no Canva sobre Mobilidade Urbana" allowfullscreen></iframe>
+        </div>
+
+        <!-- ✅ SOLUÇÃO WCAG 1.2.1 / 1.2.3: Audiodescrição e Transcrição acessíveis -->
+        <div class="media-tools">
+          <button type="button" class="btn-sec" aria-expanded="false" aria-controls="boxAudio" onclick="toggleApoio('boxAudio', this)">🔊 Audiodescrição</button>
+          <button type="button" class="btn-sec" aria-expanded="false" aria-controls="boxTrans" onclick="toggleApoio('boxTrans', this)">📄 Transcrição do Vídeo</button>
+        </div>
+        <div id="boxAudio" class="box-apoio"><strong>Audiodescrição:</strong> Cenas ilustradas mostram ciclistas em faixas exclusivas, ônibus acessíveis com rampa e pedestres atravessando em faixas elevadas.</div>
+        <div id="boxTrans" class="box-apoio"><strong>Transcrição:</strong> "Cidades sustentáveis priorizam pessoas, não apenas carros. Investir em transporte coletivo, ciclovias seguras e calçadas acessíveis melhora a saúde e reduz o tempo no trânsito."</div>
+      </section>
+
+      <!-- ✅ SOLUÇÃO WCAG 3.3.1 / 3.3.2 / 4.1.2: Formulário com labels, fieldset, validação e localStorage -->
+      <section id="sec-form" class="form-box" aria-labelledby="t-form">
+        <h2 id="t-form" style="margin-top:0;">2. Participe e Receba Novidades (CTA)</h2>
+        <form id="formIdeal" novalidate>
+          <div class="campo">
+            <label for="bNome">Nome completo *</label>
+            <input id="bNome" type="text" autocomplete="name" aria-required="true" aria-describedby="errNome">
+            <div id="errNome" class="erro-txt" role="alert">Por favor, informe seu nome completo.</div>
+          </div>
+          <div class="campo">
+            <label for="bEmail">Seu melhor e-mail *</label>
+            <input id="bEmail" type="email" autocomplete="email" aria-required="true" aria-describedby="errEmail">
+            <div id="errEmail" class="erro-txt" role="alert">Informe um e-mail válido (ex: nome@email.com).</div>
+          </div>
+          <fieldset>
+            <legend>Qual meio de transporte você mais usa? *</legend>
+            <label style="display:inline-block;margin-right:12px;"><input type="radio" name="bModal" value="Bicicleta" checked> Bicicleta</label>
+            <label style="display:inline-block;margin-right:12px;"><input type="radio" name="bModal" value="Ônibus"> Ônibus</label>
+            <label style="display:inline-block;"><input type="radio" name="bModal" value="A pé"> A pé</label>
+          </fieldset>
+          <button type="submit" class="btn-pri">
+            <span aria-hidden="true">📩</span> Enviar participação agora
+          </button>
+          <div id="bOk" class="ok-box" aria-live="polite"></div>
+          <div id="bLista" class="leads-box"></div>
+        </form>
+      </section>
+
+      <!-- ✅ SOLUÇÃO WCAG 2.4.4: Link descritivo com aviso de nova aba para leitor de tela -->
+      <section id="sec-guia" aria-label="Material em PDF">
+        <a href="#pdf-guia" class="btn-pri" onclick="alert('No repositório publicado, abre pdf/guia-mobilidade.pdf em nova aba.');return false;">
+          <span aria-hidden="true">📄</span> Abrir Guia de Mobilidade Urbana (PDF)
+          <span class="sr-only"> (abre em nova aba)</span>
+        </a>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Projeto Mobilidade Urbana &middot; <a href="#privacidade" onclick="document.getElementById('cookieIdeal').classList.remove('hidden');return false;">Preferências de Privacidade (LGPD)</a></p>
+    </footer>
+  </div>
+
+  <!-- ✅ SOLUÇÃO LGPD/WCAG: Diálogo acessível com Rejeitar e Aceitar funcionais -->
+  <div id="cookieIdeal" class="cookie-dlg hidden" role="dialog" aria-labelledby="cTit" aria-describedby="cDesc">
+    <p id="cTit"><strong>Respeitamos sua privacidade (LGPD)</strong></p>
+    <p id="cDesc" style="font-size:0.86rem;margin-top:4px;">Salvamos apenas suas preferências visuais localmente. Nenhum dado sensível é coletado.</p>
+    <div class="cookie-btns">
+      <button type="button" class="btn-rej" onclick="salvarLgpd('rejected')">Rejeitar</button>
+      <button type="button" class="btn-pri" style="padding:9px;" onclick="salvarLgpd('accepted')">Aceitar</button>
+    </div>
+  </div>
+
+  <script>
+    function anunciar(msg) { document.getElementById("anuncio").textContent = msg; }
+    function mudarFonte(d) {
+      var atual = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      var novo = Math.max(12, Math.min(24, atual + d));
+      document.documentElement.style.fontSize = novo + "px";
+      anunciar("Fonte ajustada para " + novo + " pixels.");
+    }
+    function resetFonte() { document.documentElement.style.fontSize = "16px"; anunciar("Fonte padrão restaurada."); }
+    function toggleDark(btn) {
+      var on = document.body.classList.toggle("dark");
+      btn.setAttribute("aria-pressed", String(on));
+      anunciar(on ? "Modo escuro ativado." : "Modo escuro desativado.");
+    }
+    function toggleApoio(id, btn) {
+      var box = document.getElementById(id);
+      var aberto = box.classList.toggle("show");
+      btn.setAttribute("aria-expanded", String(aberto));
+    }
+    function renderLeads() {
+      var arr = JSON.parse(localStorage.getItem("mob_ideal_leads") || "[]");
+      var el = document.getElementById("bLista");
+      el.textContent = arr.length ? "Registros salvos no localStorage: " + arr.length + " (último: " + arr[arr.length-1].nome + " — " + arr[arr.length-1].modal + ")" : "";
+    }
+    document.getElementById("formIdeal").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var nome = document.getElementById("bNome"), email = document.getElementById("bEmail");
+      var eN = document.getElementById("errNome"), eE = document.getElementById("errEmail");
+      var okBox = document.getElementById("bOk"), primeiro = null;
+      okBox.classList.remove("show");
+      if (!nome.value.trim()) { nome.setAttribute("aria-invalid","true"); eN.classList.add("show"); primeiro = nome; }
+      else { nome.removeAttribute("aria-invalid"); eN.classList.remove("show"); }
+      if (!email.value.trim() || email.value.indexOf("@") === -1) { email.setAttribute("aria-invalid","true"); eE.classList.add("show"); if (!primeiro) primeiro = email; }
+      else { email.removeAttribute("aria-invalid"); eE.classList.remove("show"); }
+      if (primeiro) { primeiro.focus(); return; }
+      var modal = document.querySelector("input[name=bModal]:checked").value;
+      var arr = JSON.parse(localStorage.getItem("mob_ideal_leads") || "[]");
+      arr.push({ nome: nome.value.trim(), email: email.value.trim(), modal: modal, data: new Date().toLocaleTimeString("pt-BR") });
+      localStorage.setItem("mob_ideal_leads", JSON.stringify(arr));
+      okBox.textContent = "✅ Participação salva com sucesso no localStorage!";
+      okBox.classList.add("show");
+      this.reset();
+      renderLeads();
+    });
+    function salvarLgpd(escolha) {
+      localStorage.setItem("mob_ideal_lgpd", escolha);
+      document.getElementById("cookieIdeal").classList.add("hidden");
+      anunciar("Preferência de privacidade salva.");
+    }
+    if (!localStorage.getItem("mob_ideal_lgpd")) { document.getElementById("cookieIdeal").classList.remove("hidden"); }
+    renderLeads();
+  </script>
+</body>
+</html>

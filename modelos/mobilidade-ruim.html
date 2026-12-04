@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<!-- ❌ BARREIRA WCAG 3.1.1: Falta o atributo lang="pt-BR" no <html> (leitor de tela pode ler em inglês) -->
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- ❌ BARREIRA SEO/WCAG 2.4.2: Título genérico sem descrever o conteúdo da página -->
+  <title>Página</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #ffffff;
+      /* ❌ BARREIRA WCAG 1.4.3: Contraste insuficiente (#94a3b8 sobre #ffffff = ~2.56:1, abaixo de 4.5:1) */
+      color: #94a3b8;
+      padding: 16px;
+    }
+    /* ❌ BARREIRA WCAG 1.4.10: Largura fixa de 720px causa rolagem horizontal no celular */
+    .caixa { width: 720px; margin: 0 auto; border: 1px solid #e2e8f0; padding: 20px; }
+    /* ❌ BARREIRA WCAG 2.4.7: Remove completamente o indicador de foco do teclado */
+    *:focus { outline: none; }
+    .topo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .menu span { margin-left: 12px; color: #94a3b8; cursor: pointer; text-decoration: underline; }
+    .btn-falso {
+      display: inline-block; background: #93c5fd; color: #ffffff;
+      padding: 10px 16px; border-radius: 4px; cursor: pointer; font-weight: bold;
+    }
+    .form-area { background: #f8fafc; padding: 16px; margin: 18px 0; }
+    .form-area input, .form-area select {
+      width: 100%; padding: 9px; margin-bottom: 10px; border: 1px solid #cbd5e1; color: #64748b;
+    }
+    .cookie-bar {
+      position: fixed; bottom: 10px; left: 10px; right: 10px; background: #f1f5f9;
+      color: #94a3b8; padding: 12px; border: 1px solid #cbd5e1; font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <!-- ❌ BARREIRA WCAG 2.4.1: Não há skip-link nem landmarks (<header>, <nav>, <main>, <footer>) -->
+  <div class="caixa">
+    <div class="topo">
+      <div><strong>Mobilidade</strong></div>
+      <div class="menu">
+        <!-- ❌ BARREIRA WCAG 2.1.1: Itens de menu feitos com <span> + onclick não recebem Tab -->
+        <span onclick="document.getElementById('sec-video').scrollIntoView()">Vídeo</span>
+        <span onclick="document.getElementById('sec-form').scrollIntoView()">Cadastro</span>
+      </div>
+    </div>
+
+    <!-- ❌ BARREIRA WCAG 1.3.1: Hierarquia quebrada! Começa com <h4> antes de existir <h1> -->
+    <h4 style="font-size:24px; color:#64748b; margin-bottom:8px;">Mobilidade Urbana: O Futuro das Cidades</h4>
+    <!-- ❌ BARREIRA WCAG 3.1: Linguagem com jargão burocrático e difícil para o público geral -->
+    <p style="margin-bottom:14px;">Proceda com a fruição do recurso audiovisual referente à otimização da micromobilidade intermodal e efetue a submissão cadastral subsequente.</p>
+
+    <!-- ❌ BARREIRA WCAG 1.1.1: Divisor puramente decorativo usando nome de arquivo no alt -->
+    <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20400%2018'%3E%3Cline%20x1%3D'10'%20y1%3D'9'%20x2%3D'175'%20y2%3D'9'%20stroke%3D'%230284c7'%20stroke-width%3D'3'%20stroke-linecap%3D'round'%2F%3E%3Ccircle%20cx%3D'200'%20cy%3D'9'%20r%3D'5'%20fill%3D'%230f766e'%2F%3E%3Cline%20x1%3D'225'%20y1%3D'9'%20x2%3D'390'%20y2%3D'9'%20stroke%3D'%230284c7'%20stroke-width%3D'3'%20stroke-linecap%3D'round'%2F%3E%3C%2Fsvg%3E" alt="divisor_azul_decorativo.svg" style="width:100%;margin-bottom:12px;">
+
+    <div id="sec-video" style="margin-bottom:18px;">
+      <!-- ❌ BARREIRA WCAG 1.1.1: Infográfico informativo SEM atributo alt (leitor lê apenas "imagem") -->
+      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20600%20220'%3E%3Crect%20width%3D'600'%20height%3D'220'%20rx%3D'14'%20fill%3D'%23e0f2fe'%2F%3E%3Ctext%20x%3D'300'%20y%3D'34'%20text-anchor%3D'middle'%20font-family%3D'Segoe%20UI%2Csans-serif'%20font-size%3D'18'%20font-weight%3D'bold'%20fill%3D'%230c4a6e'%3EDeslocamentos%20Urbanos%20Sustentaveis%20(Exemplo)%3C%2Ftext%3E%3Crect%20x%3D'60'%20y%3D'65'%20width%3D'140'%20height%3D'110'%20rx%3D'10'%20fill%3D'%230284c7'%2F%3E%3Ctext%20x%3D'130'%20y%3D'110'%20text-anchor%3D'middle'%20font-size%3D'32'%3E%F0%9F%9A%B2%3C%2Ftext%3E%3Ctext%20x%3D'130'%20y%3D'140'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'14'%20font-weight%3D'bold'%20fill%3D'%23fff'%3ECiclovias%3A%2042%25%3C%2Ftext%3E%3Ctext%20x%3D'130'%20y%3D'160'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'11'%20fill%3D'%23e0f2fe'%3EZero%20emissao%3C%2Ftext%3E%3Crect%20x%3D'230'%20y%3D'65'%20width%3D'140'%20height%3D'110'%20rx%3D'10'%20fill%3D'%230f766e'%2F%3E%3Ctext%20x%3D'300'%20y%3D'110'%20text-anchor%3D'middle'%20font-size%3D'32'%3E%F0%9F%9A%8C%3C%2Ftext%3E%3Ctext%20x%3D'300'%20y%3D'140'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'14'%20font-weight%3D'bold'%20fill%3D'%23fff'%3EColetivo%3A%2038%25%3C%2Ftext%3E%3Ctext%20x%3D'300'%20y%3D'160'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'11'%20fill%3D'%23ccfbf1'%3EMenos%20congestionamento%3C%2Ftext%3E%3Crect%20x%3D'400'%20y%3D'65'%20width%3D'140'%20height%3D'110'%20rx%3D'10'%20fill%3D'%23047857'%2F%3E%3Ctext%20x%3D'470'%20y%3D'110'%20text-anchor%3D'middle'%20font-size%3D'32'%3E%F0%9F%9A%B6%3C%2Ftext%3E%3Ctext%20x%3D'470'%20y%3D'140'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'14'%20font-weight%3D'bold'%20fill%3D'%23fff'%3EA%20pe%3A%2020%25%3C%2Ftext%3E%3Ctext%20x%3D'470'%20y%3D'160'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'11'%20fill%3D'%23d1fae5'%3ECalcadas%20acessiveis%3C%2Ftext%3E%3C%2Fsvg%3E" style="width:100%;border-radius:6px;margin-bottom:12px;">
+
+      <!-- ❌ BARREIRA WCAG 4.1.2 / 1.2.2: Iframe sem title, largura fixa 680px e sem transcrição/legendas -->
+      <iframe width="680" height="360" src="https://www.canva.com/design/DAHcfJaXY20/KzsaXng-RcX0e89_bQb76Q/watch?embed" frameborder="0"></iframe>
+    </div>
+
+    <div id="sec-form" class="form-area">
+      <h4 style="margin-bottom:10px;">Formulário de Adesão</h4>
+      <!-- ❌ BARREIRA WCAG 1.3.1 / 3.3.2: Campos apenas com placeholder (sem <label>, sem <fieldset>, sem validação acessível) -->
+      <input id="rNome" type="text" placeholder="Nome">
+      <input id="rEmail" type="email" placeholder="E-mail">
+      <select id="rModal">
+        <option value="">Modal utilizado...</option>
+        <option value="Bicicleta">Bicicleta</option>
+        <option value="Ônibus">Ônibus</option>
+        <option value="A pé">A pé</option>
+      </select>
+      <!-- ❌ BARREIRA WCAG 2.1.1 / 4.1.2: Botão feito com <div> e apenas um ícone sem texto/aria-label -->
+      <div class="btn-falso" onclick="enviarRuim()">📩</div>
+      <p id="rStatus" style="font-size:12px;margin-top:8px;"></p>
+    </div>
+
+    <!-- ❌ BARREIRA WCAG 2.4.4: Link genérico "Clique aqui" sem informar que abre um PDF em nova aba -->
+    <p style="margin-top:12px;">Para acessar o material complementar, <a href="#pdf-simulado" onclick="alert('PDF aberto (simulação)');return false;" style="color:#94a3b8;">clique aqui</a>.</p>
+
+    <div style="margin-top:20px;font-size:12px;border-top:1px solid #eee;padding-top:10px;">
+      © 2026 Projeto Mobilidade
+    </div>
+  </div>
+
+  <!-- ❌ BARREIRA LGPD / WCAG: Sem role="dialog", contraste ruim e SEM opção "Rejeitar" -->
+  <div class="cookie-bar" id="cookieRuim">
+    Este site usa cookies. <span style="text-decoration:underline;cursor:pointer;" onclick="document.getElementById('cookieRuim').style.display='none'">Aceitar</span>
+  </div>
+
+  <script>
+    function enviarRuim() {
+      /* ❌ BARREIRA WCAG 3.3.1: Sem mensagens de erro por campo e sem foco no campo inválido */
+      var nome = document.getElementById("rNome").value;
+      var email = document.getElementById("rEmail").value;
+      if (!nome || !email) {
+        alert("Erro nos dados.");
+        return;
+      }
+      var lista = JSON.parse(localStorage.getItem("mob_ruim_leads") || "[]");
+      lista.push({ nome: nome, email: email, modal: document.getElementById("rModal").value });
+      localStorage.setItem("mob_ruim_leads", JSON.stringify(lista));
+      document.getElementById("rStatus").textContent = "Salvo (" + lista.length + ").";
+    }
+  </script>
+</body>
+</html>
